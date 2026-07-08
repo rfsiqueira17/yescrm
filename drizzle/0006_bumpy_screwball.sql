@@ -1,0 +1,1 @@
+ALTER TABLE `franchiseAccesses` ADD `vendorName` varchar(255);

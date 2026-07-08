@@ -1,0 +1,9 @@
+
+      auditLogByPeriod: protectedProcedure
+        .input(z.object({ franchiseId: z.number(), days: z.number().min(1).max(365) }))
+        .query(async ({ input, ctx }) => {
+          if (ctx.franchiseSession?.franchiseId !== input.franchiseId) {
+            throw new TRPCError({ code: "FORBIDDEN", message: "Acesso negado" });
+          }
+          return await getAuditLogsByPeriod(input.franchiseId, input.days);
+        }),
